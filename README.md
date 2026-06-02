@@ -1,75 +1,266 @@
-# PRACTICAL_CPP
+# C++ Development Environment Setup (Windows + VS Code)
 
-Installation
+## Prerequisites
 
-1. Download Visual Studio Code - version 1.122.1
+This guide walks through setting up a complete C++ development environment on Windows using:
 
-Version: 1.122.1 (user setup)
-Commit: 8761a5560cfd65fdd19ce7e2bd18dab5c0a4d84e
-Date: 2026-05-29T09:25:37+02:00
-Electron: 39.8.8
-ElectronBuildId: 13870025
-Chromium: 142.0.7444.265
-Node.js: 22.22.1
-V8: 14.2.231.22-electron.0
-OS: Windows_NT x64 10.0.26200
+* Visual Studio Code (VS Code)
+* GCC/G++ Compiler (MinGW-w64 via WinLibs)
+* C/C++ Extension
+* Code Runner Extension
 
-2. visit Extension Marketplace
-Add Plugin C/C++ DevTools
-Microsoft
-microsoft.com
-3,792,007
-(14)
-Enhanced development tools for C++ in VS Code
+---
 
-3. Search code runner plugin and install
-Code Runner
-Jun Han
-40,328,427
-(285)
-Sponsor
-Run C, C++, Java, JS, PHP, Python, Perl, Ruby, Go, Lua, Groovy, PowerShell, CMD, BASH, F#, C#, VBScript, TypeScript, CoffeeScript, Scala, Swift, Julia, Crystal, OCaml, R, AppleScript, Elixir, VB.NET, Clojure, Haxe, Obj-C, Rust, Racket, Scheme, AutoHotkey, AutoIt, Kotlin, Dart, Pascal, Haskell, Nim,
+## 1. Install Visual Studio Code
 
-4. Download g++ onto windows
-Location: https://winlibs.com/
-Win64 (without LLVM/Clang/LLD/LLDB): Zip archive
-GCC 15.2.0	✅ stable	BEST choice
+Download and install Visual Studio Code from:
 
-5.  Extract to:
+https://code.visualstudio.com/
+
+### Version Used
+
+| Component | Version                                  |
+| --------- | ---------------------------------------- |
+| VS Code   | 1.122.1 (User Setup)                     |
+| Commit    | 8761a5560cfd65fdd19ce7e2bd18dab5c0a4d84e |
+| Electron  | 39.8.8                                   |
+| Chromium  | 142.0.7444.265                           |
+| Node.js   | 22.22.1                                  |
+| OS        | Windows 10/11 x64                        |
+
+---
+
+## 2. Install Required VS Code Extensions
+
+Open VS Code and navigate to:
+
+**Extensions Marketplace** (`Ctrl + Shift + X`)
+
+### C/C++ Extension
+
+Install:
+
+* **Name:** C/C++
+* **Publisher:** Microsoft
+
+Features:
+
+* IntelliSense
+* Syntax highlighting
+* Code navigation
+* Debugging support
+* Build and compile integration
+
+---
+
+### Code Runner Extension
+
+Install:
+
+* **Name:** Code Runner
+* **Publisher:** Jun Han
+
+Features:
+
+* Run C/C++ programs directly from VS Code
+* Supports multiple programming languages
+* Quick execution using the Run button
+
+---
+
+## 3. Install GCC/G++ Compiler
+
+VS Code is only an editor. To compile C++ code, you must install a compiler.
+
+### Download GCC
+
+Visit:
+
+https://winlibs.com/
+
+Download:
+
+**Win64 (without LLVM/Clang/LLD/LLDB) → Zip Archive**
+
+Recommended version:
+
+**GCC 15.2.0 (POSIX threads) + MinGW-w64 14.0.0 (UCRT)**
+
+This version is stable and works well with VS Code.
+
+---
+
+## 4. Extract GCC
+
+Extract the downloaded ZIP file to:
+
+```text
 C:\mingw64
+```
 
-You should see:
+Verify that the compiler exists:
+
+```text
 C:\mingw64\bin\g++.exe
+```
 
-6. Open Environment Variables
+---
+
+## 5. Add GCC to Windows PATH
+
+### Open Environment Variables
 
 Press:
 
-Windows Key + R
-Type: sysdm.cpl
+```text
+Windows + R
+```
 
-Press Enter.
+Type:
 
-Then:
-Click Advanced tab
-Click Environment Variables...
-3. Edit PATH
+```text
+sysdm.cpl
+```
+
+Press **Enter**.
+
+Navigate to:
+
+```text
+Advanced → Environment Variables
+```
+
+---
+
+### Update PATH
 
 Under either:
-User variables (only for your account), or
-System variables (all users)
 
-Select: Path
-Click: Edit
-Then: New
+* User Variables
+* System Variables
 
-Add your MinGW bin folder, for example:
+Select:
+
+```text
+Path
+```
+
+Click:
+
+```text
+Edit → New
+```
+
+Add:
+
+```text
 C:\mingw64\bin
-Click OK on all windows.
+```
 
-PS C:\Windows\system32> g++ --version
+Click **OK** to save all changes.
+
+---
+
+## 6. Restart VS Code
+
+Close and reopen:
+
+* VS Code
+* PowerShell / Command Prompt terminals
+
+This ensures the updated PATH variable is loaded.
+
+---
+
+## 7. Verify Installation
+
+Open a new terminal and run:
+
+```powershell
+g++ --version
+```
+
+Expected output:
+
+```text
 g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r7) 15.2.0
 Copyright (C) 2025 Free Software Foundation, Inc.
-This is free software; see the source for copying conditions.  There is NO
-warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 
+This is free software; see the source for copying conditions.
+There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+```
+
+---
+
+## 8. Test Your First C++ Program
+
+Create a file named:
+
+```text
+hello.cpp
+```
+
+Add the following code:
+
+```cpp
+#include <iostream>
+
+int main() {
+    std::cout << "Hello, World!" << std::endl;
+    return 0;
+}
+```
+
+Compile:
+
+```powershell
+g++ hello.cpp -o hello
+```
+
+Run:
+
+```powershell
+.\hello
+```
+
+Output:
+
+```text
+Hello, World!
+```
+
+---
+
+## Troubleshooting
+
+### Error: `g++ is not recognized`
+
+Verify:
+
+1. GCC is installed.
+2. `g++.exe` exists in:
+
+```text
+C:\mingw64\bin
+```
+
+3. The following path is added to Environment Variables:
+
+```text
+C:\mingw64\bin
+```
+
+4. VS Code has been restarted after updating PATH.
+
+---
+
+## Setup Complete
+
+Your Windows machine is now configured for C++ development using:
+
+* Visual Studio Code
+* GCC/G++ (MinGW-w64)
+* C/C++ Extension
+* Code Runner Extension
+
+Happy Coding! 🚀
